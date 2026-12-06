@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mukiri Kamala Beena — Senior Backend Engineer, FinTech &amp; AI</title>
+<meta name="description" content="Portfolio of Mukiri Kamala Beena, Senior Backend Engineer in Bengaluru building banking platforms, e-KYC and air-gapped AI. Featured project: Zero Egress, fully offline KYC verification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #14213d;
+    --blush: #f4eded;
+    --coral: #ff6b5b;
+    --ink: #fbf6f5;                       /* main text on the navy sky */
+    --ink-soft: rgba(244, 237, 237, .74); /* secondary text */
+    --line: rgba(244, 237, 237, .16);
+    --glass: rgba(20, 33, 61, .42);
+    --glass-2: rgba(244, 237, 237, .07);
+    --glass-edge: rgba(244, 237, 237, .18);
+    --accent: #ff6b5b;
+    --accent-ink: #ff9a8e;                /* coral readable as small text on navy */
+    --display: "Inter Tight", "Inter", system-ui, sans-serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --wrap: min(1120px, 100% - 3rem);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--navy); }
+  body {
+    color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    background: transparent;
+  }
+  a { color: inherit; }
+  .wrap { width: var(--wrap); margin-inline: auto; position: relative; }
+  .mono { font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; }
+  .label { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-ink); }
+
+  /* ---------- the sky: navy base, blush and coral clouds, fluted glass ---------- */
+  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--navy); }
+  .sky .cloud { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+  .sky .c1 { width: 44vw; height: 50vh; left: 2vw;  top: 2vh;  background: rgba(244, 237, 237, .55); animation: driftA 26s ease-in-out infinite alternate; }
+  .sky .c2 { width: 44vw; height: 62vh; left: 52vw; top: 14vh; background: rgba(255, 107, 91, .78); animation: driftB 30s ease-in-out infinite alternate; }
+  .sky .c3 { width: 30vw; height: 38vh; left: 32vw; top: 30vh; background: rgba(244, 237, 237, .38); animation: driftC 22s ease-in-out infinite alternate; }
+  .sky .c4 { width: 70vw; height: 50vh; left: 15vw; top: 70vh; background: rgba(9, 16, 34, .85); }
+  .sky .c5 { width: 30vw; height: 36vh; left: 70vw; top: 48vh; background: rgba(255, 107, 91, .45); animation: driftA 34s ease-in-out infinite alternate-reverse; }
+  @keyframes driftA { to { transform: translate(6vw, 5vh) scale(1.08); } }
+  @keyframes driftB { to { transform: translate(-7vw, 4vh) scale(.94); } }
+  @keyframes driftC { to { transform: translate(5vw, -6vh) scale(1.12); } }
+  /* vertical ribbed glass over the clouds */
+  .sky::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0px, rgba(255,255,255,.12) 3px, rgba(255,255,255,.03) 6px,
+      rgba(0,0,0,.16) 9px, rgba(255,255,255,0) 10px);
+    mix-blend-mode: overlay;
+  }
+  /* soft navy vignette top and bottom so text stays readable */
+  .sky::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(20,33,61,.55) 0%, rgba(20,33,61,0) 22%, rgba(20,33,61,0) 65%, rgba(20,33,61,.7) 100%);
+  }
+
+  /* glass surfaces */
+  .glass, .browser, .term, .flow, .principles div, .attacks div, .card, .jobs, .about-panel, .stats {
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+
+  /* ---------- nav: centered glass pill ---------- */
+  nav { position: sticky; top: 0; z-index: 10; padding: .9rem 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  nav .brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
+  nav ul {
+    display: flex; gap: .25rem; list-style: none; padding: .3rem;
+    border-radius: 99px; border: 1px solid var(--glass-edge);
+    background: rgba(20,33,61,.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  nav ul a { display: block; text-decoration: none; font-size: .88rem; font-weight: 500; color: var(--ink-soft); padding: .4rem .95rem; border-radius: 99px; transition: background .2s, color .2s; }
+  nav ul a:hover { color: var(--ink); background: rgba(244,237,237,.12); }
+  nav ul li:first-child a { background: rgba(244,237,237,.14); color: var(--ink); }
+  nav ul li:first-child a::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); margin-right: .45rem; vertical-align: middle; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 7.5rem 0 4.5rem; min-height: 88vh; display: flex; align-items: flex-end; }
+  .pill {
+    display: inline-flex; align-items: center; gap: .55rem;
+    background: rgba(20,33,61,.45); border: 1px solid var(--glass-edge); border-radius: 99px;
+    padding: .35rem .9rem .35rem .7rem; font-family: var(--mono); font-size: .78rem;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); animation: ping 2.4s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,107,91,.55); } 70%,100% { box-shadow: 0 0 0 9px rgba(255,107,91,0); } }
+  .hero h1 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.045em;
+    margin: 1.6rem 0 1.4rem; max-width: 15ch;
+    text-shadow: 0 2px 30px rgba(20,33,61,.35);
+  }
+  .hero h1 em { display: block; font-style: italic; font-weight: 400; color: #ffe3de; font-size: .42em; letter-spacing: -.02em; line-height: 1.2; margin-top: .9rem; }
+  .hero p.lede { font-size: 1.15rem; color: var(--ink); opacity: .86; max-width: 50ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .8rem 1.4rem; border-radius: 99px; text-decoration: none;
+    font-weight: 600; font-size: .95rem; border: 1px solid var(--glass-edge);
+    transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--coral); border-color: var(--coral); color: var(--navy); box-shadow: 0 10px 30px -10px rgba(255,107,91,.7); }
+  .btn.primary:hover { background: #ff7f71; }
+  .btn.ghost { background: rgba(20,33,61,.4); color: var(--ink); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .btn.ghost:hover { background: rgba(244,237,237,.14); }
+
+  /* stats strip like the reference's bottom bar */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.5rem; border-radius: 16px; overflow: hidden; }
+  .stats div { padding: 1.2rem 1.4rem; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: 0; }
+  .stats div:first-child { box-shadow: inset 0 -2px 0 var(--coral); }
+  .stats b { display: block; font-family: var(--display); font-weight: 500; font-size: 2.2rem; line-height: 1.05; letter-spacing: -.03em; }
+  .stats span { font-size: .86rem; color: var(--ink-soft); }
+
+  /* ---------- section shell ---------- */
+  section { padding: 5.5rem 0; }
+  .sec-head { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; margin-bottom: 3rem; align-items: baseline; }
+  .sec-head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.05; letter-spacing: -.035em; max-width: 22ch; }
+
+  /* ---------- featured project ---------- */
+  .feature { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
+  .feature.flip { grid-template-columns: .95fr 1.05fr; }
+  .feature h3 { font-family: var(--display); font-size: 2.4rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+  .feature .tag { color: var(--accent-ink); font-family: var(--mono); font-size: .8rem; margin-bottom: .6rem; display: block; }
+  .feature p { color: var(--ink-soft); margin: 1rem 0; }
+  .facts { list-style: none; margin: 1.6rem 0 2rem; border-top: 1px solid var(--line); }
+  .facts li { display: grid; grid-template-columns: 26px 1fr; gap: .6rem; padding: .85rem 0; border-bottom: 1px solid var(--line); font-size: .97rem; }
+  .facts li span:first-child { font-family: var(--mono); color: var(--accent-ink); font-size: .8rem; padding-top: .15rem; }
+
+  /* browser mock of the real app (kept light, like a screenshot on glass) */
+  .browser { border-radius: 18px; overflow: hidden; padding: 0; box-shadow: 0 40px 80px -30px rgba(5,10,25,.7); transform: rotate(.6deg); transition: transform .4s; display: block; }
+  .browser:hover { transform: rotate(0) translateY(-4px); }
+  .bar { display: flex; align-items: center; gap: 6px; padding: .65rem .9rem; border-bottom: 1px solid var(--line); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(244,237,237,.35); }
+  .bar i:first-child { background: var(--coral); }
+  .bar .url { margin-left: .7rem; flex: 1; background: rgba(244,237,237,.1); border-radius: 99px; padding: .2rem .7rem; font-family: var(--mono); font-size: .7rem; color: var(--ink-soft); }
+  .app { background: #f4f7f5; color: #1c2633; margin: .7rem; border-radius: 10px; overflow: hidden; }
+  .app .notice { background: #f6ecc8; font-size: .7rem; padding: .5rem 1rem; }
+  .app .top { padding: 1.3rem 1.2rem 1rem; background: repeating-linear-gradient(135deg, #eef3f0 0 6px, #e6eeea 6px 7px); }
+  .app .top b { font-size: 1.4rem; font-weight: 600; display: block; letter-spacing: -.01em; }
+  .app .top small { display: block; color: #4a5565; font-size: .72rem; margin: .3rem 0 .7rem; max-width: 34ch; }
+  .app .chip { display: inline-flex; gap: .4rem; align-items: center; background: #fff; border-radius: 99px; padding: .2rem .6rem; font-size: .64rem; }
+  .app .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2f7d6d; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; padding: .9rem 1.2rem; font-size: .62rem; color: #4a5565; }
+  .steps div { border-bottom: 2px solid #d4d0c3; padding-bottom: .35rem; }
+  .steps div.on { border-color: #1c2633; color: #1c2633; font-weight: 600; }
+  .frame { margin: .2rem 1.2rem 1.3rem; height: 140px; background: #1c2633; border-radius: 8px; position: relative; overflow: hidden; }
+  .frame::before { content: ""; position: absolute; inset: 14px 18px; border: 1.5px dashed rgba(255,255,255,.45); border-radius: 6px; }
+  .frame::after { content: ""; position: absolute; left: 18px; right: 18px; height: 2px; background: linear-gradient(90deg, transparent, #7fd3bf, transparent); animation: scan 2.8s ease-in-out infinite; }
+  @keyframes scan { 0%,100% { top: 18px; } 50% { top: calc(100% - 20px); } }
+  .frame .mrz { position: absolute; left: 30px; right: 30px; bottom: 26px; font-family: var(--mono); font-size: .55rem; color: rgba(255,255,255,.55); letter-spacing: .12em; white-space: nowrap; overflow: hidden; }
+
+  /* ---------- how it works ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 18px; overflow: hidden; }
+  .flow > div { padding: 1.6rem 1.4rem 1.8rem; border-right: 1px solid var(--line); }
+  .flow > div:last-child { border-right: 0; }
+  .flow .n { font-family: var(--display); font-weight: 500; font-size: 2.4rem; color: var(--coral); line-height: 1; }
+  .flow h4 { font-size: 1.02rem; margin: .9rem 0 .4rem; }
+  .flow p { font-size: .9rem; color: var(--ink-soft); }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+  .principles div { border-radius: 18px; padding: 1.5rem; }
+  .principles strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 600; margin-bottom: .35rem; letter-spacing: -.02em; }
+  .principles p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* ---------- fraud decision card ---------- */
+  .term { color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(5,10,25,.7); font-family: var(--mono); font-size: .78rem; transform: rotate(-.6deg); transition: transform .4s; background: rgba(12,20,40,.62); }
+  .term:hover { transform: rotate(0) translateY(-4px); }
+  .term pre { padding: 1.2rem 1.3rem 1.4rem; line-height: 1.7; white-space: pre-wrap; }
+  .term .k { color: #a9b1c6; } .term .s { color: #ffc2b9; } .term .n2 { color: var(--coral); }
+  .verdict { display: inline-block; background: var(--coral); color: var(--navy); padding: 0 .45rem; border-radius: 4px; font-weight: 500; }
+  .gauge { margin: 0 1.3rem 1.3rem; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #a9b1c6 0 35%, #f4b860 35% 75%, var(--coral) 75%); position: relative; }
+  .gauge::after { content: ""; position: absolute; top: -4px; left: 91%; width: 3px; height: 16px; background: #fff; border-radius: 2px; }
+  .gauge-l { display: flex; justify-content: space-between; margin: -.7rem 1.3rem 1.2rem; font-size: .65rem; color: #a9b1c6; }
+  .attacks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 4rem; }
+  .attacks div { border-radius: 18px; padding: 1.5rem; }
+  .attacks strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 600; margin: .35rem 0; letter-spacing: -.02em; }
+  .attacks p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* ---------- experience ---------- */
+  .jobs { border-radius: 18px; padding: 0 2rem; }
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .job h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+  .job .co { color: var(--accent-ink); font-weight: 500; margin: .2rem 0 1rem; display: block; }
+  .job ul { list-style: none; display: grid; gap: .55rem; }
+  .job li { padding-left: 1.2rem; position: relative; color: var(--ink-soft); font-size: .97rem; }
+  .job li::before { content: "—"; position: absolute; left: 0; color: var(--coral); }
+  .banks { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+  .banks span { background: rgba(244,237,237,.08); border: 1px solid var(--glass-edge); border-radius: 99px; padding: .25rem .75rem; font-family: var(--mono); font-size: .75rem; }
+
+  /* ---------- more projects ---------- */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .card { border-radius: 18px; padding: 1.8rem; text-decoration: none; display: block; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: rgba(255,107,91,.6); transform: translateY(-3px); }
+  .card h4 { font-family: var(--display); font-size: 1.55rem; font-weight: 600; margin: .4rem 0 .5rem; letter-spacing: -.025em; line-height: 1.15; }
+  .card p { color: var(--ink-soft); font-size: .95rem; }
+  .card .stack { margin-top: 1rem; font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ---------- skills ---------- */
+  .about-body { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 2rem; }
+  .about-body p { color: var(--ink-soft); margin-bottom: 1rem; }
+  .skillgroups { display: grid; gap: 1.3rem; }
+  .skillgroups h4 { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-ink); font-weight: 500; margin-bottom: .55rem; }
+  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; align-content: start; }
+  .skills li { background: rgba(20,33,61,.4); border: 1px solid var(--glass-edge); border-radius: 99px; padding: .3rem .8rem; font-family: var(--mono); font-size: .78rem; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+  /* ---------- contact ---------- */
+  #contact { text-align: center; padding: 7rem 0; }
+  #contact h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.4rem, 5.5vw, 4.4rem); letter-spacing: -.045em; line-height: 1; margin: 1rem auto 1.4rem; max-width: 16ch; }
+  #contact .actions { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 1.6rem 0; }
+  footer .wrap { display: flex; justify-content: space-between; color: var(--ink-soft); }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    .dot, .frame::after, .sky .cloud { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    nav ul a { padding: .35rem .7rem; font-size: .82rem; }
+    .sec-head, .about-body { grid-template-columns: 1fr; gap: .8rem; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 2.5rem; }
+    .feature.flip .term { order: 2; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .flow > div:nth-child(2) { border-right: 0; }
+    .flow > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .principles, .cards, .attacks { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats div:nth-child(2) { border-right: 0; }
+    .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .job { grid-template-columns: 1fr; gap: .4rem; }
+    .jobs { padding: 0 1.3rem; }
+    .hero { padding: 4.5rem 0 3rem; min-height: 0; }
+    section { padding: 4rem 0; }
+    .sky .c1 { width: 90vw; } .sky .c2 { width: 80vw; left: 30vw; }
+  }
+  @media (max-width: 560px) {
+    nav ul li:not(:first-child):not(:last-child) { display: none; }
+    .flow { grid-template-columns: 1fr; }
+    .flow > div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .flow > div:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c5"></div><div class="cloud c4"></div></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Beena Mukiri</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill reveal"><span class="dot"></span>Bengaluru, India · 3+ years in FinTech</span>
+    <h1 class="reveal">Building the backend of India's digital banking <em>one secure API at a time.</em></h1>
+    <p class="lede reveal">I'm Beena, a Senior Backend Engineer in Bengaluru. I've built 1,000+ APIs for payments, e-KYC and fraud detection, running on a platform used by five major Indian banks.</p>
+    <div class="actions reveal">
+      <a class="btn primary" href="https://zero-egress.onrender.com/" target="_blank" rel="noopener">Try Zero Egress live ↗</a>
+      <a class="btn ghost" href="#experience">See my experience</a>
+    </div>
+    <div class="stats reveal">
+      <div><b>3+</b><span>years in banking &amp; FinTech</span></div>
+      <div><b>1,000+</b><span>REST &amp; gRPC APIs built and secured</span></div>
+      <div><b>100k+</b><span>users on those services</span></div>
+      <div><b>5</b><span>banks on one multi-tenant codebase</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">01 — Featured</span>
+      <h2>KYC identity checks, with nothing leaving the machine.</h2>
+    </div>
+
+    <div class="feature">
+      <div class="reveal">
+        <span class="tag">Open source · Live demo</span>
+        <h3>Zero Egress KYC</h3>
+        <p>Most identity-verification services upload a customer's passport and face to someone else's cloud. Zero Egress runs the whole check locally: document OCR, face matching and liveness, with no calls to third-party APIs or cloud services.</p>
+        <p>The app blocks its own outbound network traffic at startup, and every test runs with that guard on. The page also sends a Content-Security-Policy, so the browser can't send anything elsewhere either.</p>
+        <ul class="facts">
+          <li><span>→</span><span>Reads the passport MRZ with local Tesseract models, using check digits to pick the best reading</span></li>
+          <li><span>→</span><span>Compares the document photo with a live selfie using bundled face models</span></li>
+          <li><span>→</span><span>Random, single-use head-turn challenges, so a printed photo can't pass</span></li>
+          <li><span>→</span><span>One overall decision: approved, review, retake or rejected</span></li>
+        </ul>
+        <p class="mono" style="color:var(--ink-soft)">Python · FastAPI · Tesseract OCR · face recognition · liveness detection · pytest · Docker · Render</p>
+        <div class="actions">
+          <a class="btn primary" href="https://zero-egress.onrender.com/" target="_blank" rel="noopener">Open live demo ↗</a>
+          <a class="btn ghost" href="https://github.com/BeenaMukiri/Zero-Egress" target="_blank" rel="noopener">View source</a>
+        </div>
+        <p class="mono" style="color:var(--ink-soft);margin-top:1rem">The free demo server sleeps when idle, so the first visit can take about a minute.</p>
+      </div>
+
+      <a class="browser reveal" href="https://zero-egress.onrender.com/" target="_blank" rel="noopener" aria-label="Open the Zero Egress live demo" style="text-decoration:none">
+        <div class="bar"><i></i><i></i><i></i><span class="url">zero-egress.onrender.com</span></div>
+        <div class="app">
+          <div class="notice"><b>Public demo.</b> Use a sample (specimen) passport, not your real one.</div>
+          <div class="top">
+            <b>Verify your identity</b>
+            <small>Your ID and photos are checked on this server, which has no internet access of its own.</small>
+            <span class="chip">Internet block on: the server can't send anything out</span>
+          </div>
+          <div class="steps">
+            <div class="on">1 ID document</div><div>2 Selfie</div><div>3 Head turns</div><div>4 Result</div>
+          </div>
+          <div class="frame"><div class="mrz">P&lt;UTOSPECIMEN&lt;&lt;SAMPLE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="flow reveal" style="margin-top:4rem">
+      <div><span class="n">1</span><h4>ID document</h4><p>Photograph the passport photo page, or upload an image. The MRZ is read locally.</p></div>
+      <div><span class="n">2</span><h4>Selfie</h4><p>A live photo is matched against the face on the document.</p></div>
+      <div><span class="n">3</span><h4>Head turns</h4><p>A random pose sequence, with a photo at each step, proves a live person is there.</p></div>
+      <div><span class="n">4</span><h4>Result</h4><p>What was checked, what needs attention, and the overall decision.</p></div>
+    </div>
+    <div class="principles reveal">
+      <div><strong>Zero egress</strong><p>An egress guard blocks outbound traffic at startup. Internet is used only while building the image.</p></div>
+      <div><strong>Local inference</strong><p>All ML models are bundled and run on the same machine. No external verification API sees a face.</p></div>
+      <div><strong>Nothing kept</strong><p>In the demo, photos are checked in memory and thrown away after the result.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fraud" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">02 — Fraud detection</span>
+      <h2>Catching UPI money mules while the payment is still in flight.</h2>
+    </div>
+
+    <div class="feature flip">
+      <div class="term reveal" aria-label="Example scoring response">
+        <div class="bar"><i></i><i></i><i></i><span class="url">POST /score</span></div>
+<pre><span class="k">{</span>
+  <span class="k">"amount":</span> <span class="n2">23,000</span>,
+  <span class="k">"risk_score":</span> <span class="n2">0.91</span>,
+  <span class="k">"decision":</span> <span class="verdict">"BLOCK_AND_HOLD"</span>,
+  <span class="k">"reason_codes":</span> [
+    <span class="s">"High pass-through velocity (92% of 10m inflow sent out immediately)"</span>,
+    <span class="s">"Fan-in burst detected (8 unique senders in 10 mins)"</span>
+  ]
+<span class="k">}</span></pre>
+        <div class="gauge"></div>
+        <div class="gauge-l"><span>APPROVE</span><span>STEP_UP</span><span>BLOCK</span></div>
+      </div>
+
+      <div class="reveal">
+        <span class="tag">Real-time ML · FinTech</span>
+        <h3>UPI Fraud &amp; Mule Detection Engine</h3>
+        <p>Money mules receive stolen funds from many victims and pass them on within minutes. This engine scores every UPI payment as it arrives and decides whether to approve it, ask for a step-up challenge, or block and hold it.</p>
+        <ul class="facts">
+          <li><span>→</span><span>Live 10-minute sliding-window features in Redis: inflow, outflow, unique senders and pass-through ratio</span></li>
+          <li><span>→</span><span>Shared-device tracking that flags many accounts on one device, plus an on-call signal for scam calls</span></li>
+          <li><span>→</span><span>LightGBM model held in memory, trained on a chronological split so no future data leaks into training</span></li>
+          <li><span>→</span><span>Readable reason codes with every decision for audit, and a web dashboard served from FastAPI</span></li>
+        </ul>
+        <p class="mono" style="color:var(--ink-soft)">Python · FastAPI · Redis · LightGBM · scikit-learn · Pandas · Parquet · Pydantic</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/BeenaMukiri/upi-fraud-mule-engine" target="_blank" rel="noopener">View source on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="attacks">
+      <div class="reveal"><span class="label">Pattern 1</span><strong>Fan-in burst</strong><p>Several victims, often on a scam call, send money to one hub account within seconds.</p></div>
+      <div class="reveal"><span class="label">Pattern 2</span><strong>Fan-out layering</strong><p>The hub forwards most of the money to cash-out mules before anyone notices.</p></div>
+      <div class="reveal"><span class="label">Pattern 3</span><strong>Device farm</strong><p>Many separate accounts make payments from a single fraudster's device.</p></div>
+    </div>
+    <p class="mono reveal" style="color:var(--ink-soft);margin-top:1.4rem">Trained on a synthetic UPI stream I generated with these attack patterns built in. No real customer data.</p>
+  </div>
+</section>
+
+<section id="experience" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">03 — Experience</span>
+      <h2>Core banking, payments and e-KYC in production.</h2>
+    </div>
+    <div class="jobs">
+      <div class="job reveal">
+        <span class="label">Jun 2023 — Present</span>
+        <div>
+          <h3>Senior Software Engineer</h3>
+          <span class="co">Integra Micro Systems Pvt Ltd.</span>
+          <ul>
+            <li>Designed, built and secured 1,000+ REST and gRPC APIs for KYC, reporting, RD enrollment and lead generation, serving 100,000+ users.</li>
+            <li>Delivered payment and money-transfer services: AEPS, NEFT, domestic money transfer, remittance and third-party deposits, plus micro-ATM and kiosk banking.</li>
+            <li>Implemented e-KYC with live face capture, liveness detection and anti-spoofing models for digital account opening.</li>
+            <li>Designed a custom API gateway (FastAPI, Nginx) with real-time ML risk scoring (LightGBM, Isolation Forest), secure routing and rate limiting.</li>
+            <li>Handled the full transaction lifecycle (reversals, retries, status enquiries, consent, RBAC) with an audit service that records every transaction.</li>
+            <li>Secured traffic with AES/RSA encryption and HMAC request signing; ran high-concurrency workflows on Kafka, RabbitMQ, Redis and Oracle (PL/SQL).</li>
+            <li>Reviewed code and mentored junior developers.</li>
+          </ul>
+          <div class="banks"><span>HDFC Bank</span><span>IOB</span><span>Canara Bank</span><span>UBI</span><span>IDBI Bank</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <span class="label">Jun 2022 — Dec 2022</span>
+        <div>
+          <h3>Software Engineering Intern</h3>
+          <span class="co">MalTech Solutions</span>
+          <ul>
+            <li>Built backend APIs with Node.js and Express.js on Oracle and MySQL, and supported KYC modules and API testing.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <span class="label">2016 — 2020</span>
+        <div>
+          <h3>B.E. Computer Science Engineering</h3>
+          <span class="co">Andhra University, Visakhapatnam</span>
+          <ul><li>Java Full Stack Developer Certification, JSpiders, Bengaluru (2023).</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">04 — More projects</span>
+      <h2>Offline vision and real-time audio AI.</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="label">Computer vision · VLM · Air-gapped</span>
+        <h4>Manufacturing time-study &amp; video analytics</h4>
+        <p>A fully offline pipeline that tracks assembly-line operators in CCTV footage and automates cycle-time studies. A local review UI with a human-in-the-loop feedback loop prevents ID switches, flags low-confidence segments and produces standard Excel reports.</p>
+        <div class="stack">SAM 3 (Ultralytics) · Qwen3-VL-8B (4-bit) · OpenCV · FFmpeg · SQLite · Parquet · Python</div>
+      </div>
+      <div class="card reveal">
+        <span class="label">Speech AI · Streaming · LLMs</span>
+        <h4>Streaming audio assistant</h4>
+        <p>A low-latency speech-to-action pipeline that turns live audio into real-time captions and structured action items, with voice activity detection and live LLM orchestration.</p>
+        <div class="stack">Whisper · VAD · FastAPI · WebSockets · AsyncIO · Docker</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">05 — Skills</span>
+      <h2>Privacy shouldn't be a setting. It should be the architecture.</h2>
+    </div>
+    <div class="about-body reveal">
+      <span></span>
+      <div>
+        <p>I work where money and identity meet: core banking integration, NPCI connectivity, AEPS, KYC/e-KYC and CKYC. That's where I learned that the safest data is data that never moves.</p>
+        <p>Lately that means AI that runs fully offline: fraud models, vision-language models and RAG, served with low latency on machines that can't leak what they see.</p>
+      </div>
+      <div class="skillgroups">
+        <div><h4>AI &amp; ML</h4><ul class="skills"><li>LightGBM</li><li>RAG</li><li>LangChain / LangGraph</li><li>LoRA / QLoRA</li><li>Qwen3-VL</li><li>OpenCV</li><li>Face &amp; liveness</li><li>Whisper</li></ul></div>
+        <div><h4>Backend</h4><ul class="skills"><li>Python</li><li>FastAPI</li><li>AsyncIO</li><li>gRPC</li><li>Java / Spring Boot</li><li>Node.js</li></ul></div>
+        <div><h4>Data &amp; messaging</h4><ul class="skills"><li>Kafka</li><li>RabbitMQ</li><li>Redis</li><li>PostgreSQL / pgvector</li><li>Qdrant</li><li>Oracle PL/SQL</li></ul></div>
+        <div><h4>Security &amp; ops</h4><ul class="skills"><li>Air-gapped AI</li><li>AES / RSA</li><li>HMAC signing</li><li>JWT / OAuth2</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>CI/CD</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <span class="label">06 — Contact</span>
+    <h2>Building something where privacy matters?</h2>
+    <p style="color:var(--ink-soft)">Let's talk about FinTech backends, e-KYC or on-premise AI.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/beenamukiri/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/BeenaMukiri" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr"></span> Mukiri Kamala Beena</span>
+    <span>No trackers on this page either.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
